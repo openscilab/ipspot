@@ -40,6 +40,7 @@ class IPv4API(Enum):
     WTFISMYIP_COM = "wtfismyip.com"
     MYIP_WTF = "myip.wtf"
     DB_IP_COM = "db-ip.com"
+    IP2LOCATION_IO = "ip2location.io"
 
 
 class IPv6API(Enum):
@@ -58,6 +59,7 @@ class IPv6API(Enum):
     FREEIPAPI_COM = "freeipapi.com"
     WTFISMYIP_COM = "wtfismyip.com"
     MYIP_WTF = "myip.wtf"
+    IP2LOCATION_IO = "ip2location.io"
 
 
 PARAMETERS_NAME_MAP = {

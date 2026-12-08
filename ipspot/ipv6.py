@@ -315,6 +315,33 @@ def _myip_wtf_ipv6(geo: bool, timeout: Union[float, Tuple[float, float]]
         return {"status": False, "error": str(e)}
 
 
+def _ip2location_io_ipv6(geo: bool, timeout: Union[float, Tuple[float, float]]
+                         ) -> Dict[str, Union[bool, Dict[str, Union[str, float]], str]]:
+    """
+    Get public IP and geolocation using IP2Location.io.
+
+    :param geo: geolocation flag
+    :param timeout: timeout value for API
+    """
+    try:
+        data = _get_json_force_ip(url="https://api.ip2location.io/", timeout=timeout, version="ipv6")
+        if isinstance(data.get("error"), dict):
+            return {"status": False, "error": data["error"].get("error_message", "IP2Location.io error")}
+        geo_data = {
+            "city": data.get("city_name"),
+            "region": data.get("region_name"),
+            "country": data.get("country_name"),
+            "country_code": data.get("country_code"),
+            "latitude": data.get("latitude"),
+            "longitude": data.get("longitude"),
+            "organization": data.get("as"),
+            "timezone": data.get("time_zone")
+        } if geo else None
+        return _build_result(ip=data["ip"], api="ip2location.io", geo_data=geo_data)
+    except Exception as e:
+        return {"status": False, "error": str(e)}
+
+
 IPV6_API_MAP = {
     IPv6API.IP_SB: {
         "thread_safe": True,
@@ -370,6 +397,11 @@ IPV6_API_MAP = {
         "thread_safe": True,
         "geo": True,
         "function": _myip_wtf_ipv6
+    },
+    IPv6API.IP2LOCATION_IO: {
+        "thread_safe": False,
+        "geo": True,
+        "function": _ip2location_io_ipv6
     },
 }
 

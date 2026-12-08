@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ### Added
+- Support [IP2Location.io](https://www.ip2location.io) IPv4 and IPv6 API
 - `_build_result` function
 ### Changed
 - CLI arguments modified

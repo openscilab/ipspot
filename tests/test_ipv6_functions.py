@@ -1,6 +1,8 @@
 import socket
 from unittest import mock
+import requests
 from ipspot import get_private_ipv6, is_ipv6
+from ipspot import get_public_ipv6, IPv6API
 from ipspot import is_loopback
 
 TEST_CASE_NAME = "IPv6 functions tests"
@@ -59,3 +61,10 @@ def test_get_private_ipv6_exception():
         result = get_private_ipv6()
         assert not result["status"]
         assert result["error"] == "Test error"
+
+
+def test_public_ipv6_ip2location_io_net_error():
+    with mock.patch.object(requests.Session, "get", side_effect=Exception("No Internet")):
+        result = get_public_ipv6(api=IPv6API.IP2LOCATION_IO)
+        assert not result["status"]
+        assert result["error"] == "No Internet"
