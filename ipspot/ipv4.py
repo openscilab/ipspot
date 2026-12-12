@@ -481,8 +481,8 @@ def _ip2location_io_ipv4(geo: bool, timeout: Union[float, Tuple[float, float]]
     """
     try:
         data = _get_json_force_ip(url="https://api.ip2location.io/", timeout=timeout, version="ipv4")
-        if isinstance(data.get("error"), dict):
-            return {"status": False, "error": data["error"].get("error_message", "IP2Location.io error")}
+        if "error" in data:
+            raise Exception(data["error"].get("error_message", "IP2Location.io error"))
         geo_data = {
             "city": data.get("city_name"),
             "region": data.get("region_name"),
