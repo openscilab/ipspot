@@ -295,3 +295,10 @@ def test_public_ipv4_db_ip_com_net_error():
         result = get_public_ipv4(api=IPv4API.DB_IP_COM)
         assert not result["status"]
         assert result["error"] == "No Internet"
+
+
+def test_public_ipv4_ip2location_io_net_error():
+    with mock.patch.object(requests.Session, "get", side_effect=Exception("No Internet")):
+        result = get_public_ipv4(api=IPv4API.IP2LOCATION_IO)
+        assert not result["status"]
+        assert result["error"] == "No Internet"

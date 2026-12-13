@@ -104,3 +104,11 @@ def test_public_ipv6_myip_wtf_success():
     assert is_ipv6(result["data"]["ip"])
     assert set(result["data"].keys()) == DATA_ITEMS
     assert result["data"]["api"] == "myip.wtf"
+
+
+def test_public_ipv6_ip2location_io_success():
+    result = get_public_ipv6(api=IPv6API.IP2LOCATION_IO, geo=True, timeout=40, max_retries=4, retry_delay=90, backoff_factor=1.1)
+    assert result["status"]
+    assert is_ipv6(result["data"]["ip"])
+    assert set(result["data"].keys()) == DATA_ITEMS
+    assert result["data"]["api"] == "ip2location.io"

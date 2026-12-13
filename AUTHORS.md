@@ -9,5 +9,6 @@
 # Other Contributors
 ----------
 - [ChatGPT](https://chat.openai.com/) ++
+- [@kim-ip2location](https://github.com/kim-ip2location)
 
 ++ Graphic designer
